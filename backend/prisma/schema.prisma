@@ -24,6 +24,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  links         Link[]
 
   @@unique([email])
   @@map("users")
@@ -75,4 +76,19 @@ model Verification {
 
   @@index([identifier])
   @@map("verifications")
+}
+
+model Link {
+  id          String   @id @default(cuid())
+  originalUrl String   @db.Text
+  shortCode   String   @unique
+  title       String
+  clicks      Int      @default(0)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([shortCode])
+  @@map("links")
 }
